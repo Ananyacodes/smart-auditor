@@ -1,0 +1,11 @@
+# Core dependencies for Smart Contract Audit Engine
+# Note: Slither and Mythril have complex native dependencies on Windows
+# Use analysis_simple.py for pattern-based analysis instead
+
+quart>=0.19.0
+redis>=5.0.0
+requests>=2.31.0
+
+# Optional: Advanced analysis tools (may require additional setup on Windows)
+# slither-analyzer
+# mythril

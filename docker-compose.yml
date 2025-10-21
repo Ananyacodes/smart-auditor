@@ -1,0 +1,26 @@
+version: '3.8'
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+  audit-engine:
+    build: ./audit-engine
+    ports:
+      - "5000:5000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - USE_REDIS=true
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    depends_on:
+      - redis
+    restart: unless-stopped
+  backend-spring:
+    build: ./backend-spring
+    ports:
+      - "8080:8080"
+    depends_on:
+      - audit-engine
+    restart: unless-stopped

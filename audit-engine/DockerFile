@@ -1,0 +1,20 @@
+
+# Multi-stage build for Python audit engine
+FROM python:3.11-slim AS base
+WORKDIR /app
+
+# Create virtual environment
+RUN python -m venv /venv
+ENV PATH="/venv/bin:$PATH"
+
+# Install build dependencies separately (if any)
+FROM base AS build
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Final image
+FROM base AS final
+COPY --from=build /venv /venv
+COPY . .
+EXPOSE 5000
+CMD ["python", "app.py"]
